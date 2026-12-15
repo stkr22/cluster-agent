@@ -8,7 +8,7 @@ RUN apt-get update \
 WORKDIR /opt/cluster-agent
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean --force
-COPY extensions/redact-outbound.ts extensions/
+COPY extensions/redact-outbound.ts extensions/write-answer.ts extensions/
 COPY SYSTEM.md ./
 
 ENV PATH=/opt/cluster-agent/node_modules/.bin:$PATH \
