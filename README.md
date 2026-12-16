@@ -15,7 +15,7 @@ scheduling and delivery of the result are up to the deployment (we use Argo Work
 | `pi` (from `@earendil-works/pi-coding-agent`, pinned in `package-lock.json`) | The agent harness |
 | `rg`, `fdfind` | Used by pi's `grep` and `find` tools, so pi never downloads them |
 | `/opt/cluster-agent/extensions/redact-outbound.ts` | Redaction of outbound tool input, see below |
-| `/opt/cluster-agent/extensions/write-answer.ts` | Optional: writes the final answer to `PI_ANSWER_FILE` (load with `-e`), so a workflow step can send it on while stdout keeps the JSON event stream |
+| `/opt/cluster-agent/extensions/write-answer.ts` | Optional: writes the final answer to `PI_ANSWER_FILE` (load with `-e`), so a workflow step can send it on while stdout keeps the JSON event stream. A first answer line `Push: no` is removed and writes `no` to `PI_PUSH_FILE` (otherwise `yes`), so the deployment can skip the notification |
 | `/opt/cluster-agent/SYSTEM.md` | The analyst's instructions, appended to pi's system prompt |
 
 The entrypoint loads the redaction extension and the prompt itself, so no deployment config can leave them
