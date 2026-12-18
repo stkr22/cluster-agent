@@ -15,7 +15,7 @@ scheduling and delivery of the result are up to the deployment (we use Argo Work
 | `pi` (from `@earendil-works/pi-coding-agent`, pinned in `package-lock.json`) | The agent harness |
 | `rg`, `fdfind` | Used by pi's `grep` and `find` tools, so pi never downloads them |
 | `/opt/cluster-agent/extensions/redact-outbound.ts` | Redaction of outbound tool input, see below |
-| `/opt/cluster-agent/extensions/write-answer.ts` | Optional: writes the final answer to `PI_ANSWER_FILE` (load with `-e`), so a workflow step can send it on while stdout keeps the JSON event stream. A first answer line `Push: no` is removed and writes `no` to `PI_PUSH_FILE` (otherwise `yes`), so the deployment can skip the notification |
+| `/opt/cluster-agent/extensions/write-answer.ts` | Optional (load with `-e`, add `submit_answer` to `--tools`): the `submit_answer` tool, the agent's final answer with a priority (`none`, `low`, `default`, `high`, `urgent`; ntfy's names, `none` meaning do not deliver). It writes the message to `PI_ANSWER_FILE` and the priority to `PI_PRIORITY_FILE` and ends the run, so a workflow step can deliver the answer while stdout keeps the JSON event stream. It refuses messages over 8 lines or 1200 characters, and the model retries. A run that ends without an accepted call writes its last attempt or last text at `default`, marked as not submitted |
 | `/opt/cluster-agent/SYSTEM.md` | The analyst's instructions, appended to pi's system prompt |
 
 The entrypoint loads the redaction extension and the prompt itself, so no deployment config can leave them
@@ -33,7 +33,7 @@ Nothing about a particular cluster lives here.
 - **`REDACT_NAMES_FILE`**: path to a file with one personal name per line, mounted from a Secret.
   Never commit it.
 - Arguments, for example:
-  `--no-session --mode json --tools 'read,ls,find,grep,mcp__*' -p "<prompt>"`.
+  `--no-session --mode json --tools 'read,ls,find,grep,mcp__*,submit_answer' -p "<prompt>"`.
   `--tools` needs an `mcp__` entry, or pi drops all MCP tools.
 
 ## Redaction
