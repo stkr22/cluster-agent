@@ -1,10 +1,9 @@
 name: Container Push
 
-# A pushed v* tag publishes ghcr.io/stkr22/cluster-agent at <version>.
+# release-please creates the GitHub release; a bare v* tag publishes nothing.
 on:
-  push:
-    tags:
-      - "v*"
+  release:
+    types: [published]
 
 jobs:
   push:

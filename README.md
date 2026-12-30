@@ -68,7 +68,9 @@ docker build -f Containerfile -t cluster-agent .
 docker run --rm cluster-agent --version
 ```
 
-A pushed `v*` tag publishes `ghcr.io/stkr22/cluster-agent:<version>` for amd64 and arm64.
+release-please opens a release PR from the conventional commits on `main`. Merging it creates the GitHub release, which
+publishes `ghcr.io/stkr22/cluster-agent:<version>` for amd64 and arm64. A pushed tag alone publishes nothing. The
+repository needs the secrets `APP_ID` and `APP_PRIVATE_KEY`.
 
 ## License
 
