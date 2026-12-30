@@ -4,9 +4,9 @@ on:
   pull_request:
     branches:
       - main
-  push:
-    branches:
-      - main
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -46,3 +46,14 @@ jobs:
         run: |
           docker run --rm cluster-agent:ci --version
           docker run --rm --entrypoint sh cluster-agent:ci -c 'rg --version && fdfind --version'
+
+  # The only check that branch protection requires. Add every new job to needs.
+  ci-ok:
+    if: always()
+    needs: [test, image]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the job results
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.result == "success")' <<< "$NEEDS"
